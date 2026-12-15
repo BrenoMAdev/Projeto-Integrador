@@ -27,6 +27,12 @@
     animation: none;
 }
 
+/* o style.css dá ao <main> o nome "conteudo", para as abas do site deslizarem de lado.
+   Aqui a tela de login entra inteira com a própria entrada, então o <main> dela fica sem nome. */
+.login {
+    view-transition-name: none;
+}
+
 ::view-transition-old(varredura) {
     animation: varredura_sai 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
@@ -132,10 +138,10 @@
         animation: login_cartao 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
-    /* até 800px o login.css põe o cartão embaixo, com a largura toda: vindo da direita, ele passaria
+    /* até 900px o login.css põe o cartão embaixo, com a largura toda: vindo da direita, ele passaria
        da borda da tela por um instante (no celular a página alarga e a troca de página não anima).
        Então aqui ele sobe. */
-    @media (max-width: 800px) {
+    @media (max-width: 900px) {
         .card {
             --cartao_vem_de: translateY(40px);
         }

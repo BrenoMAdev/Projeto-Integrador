@@ -405,29 +405,10 @@ form input:focus {
 }
 
 
-/* /ENTRADA/  */
-.logo,
-.ilustracao,
-.texto,
-.card {
-    animation: card_entra 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.ilustracao {
-    animation-delay: 0.1s;
-}
-
-.texto {
-    animation-delay: 0.2s;
-}
-
-.card {
-    animation-delay: 0.3s;
-}
+/* ENTRADA: a animação de entrada desta tela fica no login-entrada.css */
 
 
 /* TELAS MENORES */
-
 
 @media (max-width: 900px) {
 
