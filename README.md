@@ -57,11 +57,12 @@ Projeto-Integrador/
 │   │   ├── varredura.js   a varredura de código que toca antes de abrir o login
 │   │   └── login.js       login com GitHub, Google e e-mail (Firebase)
 │   └── img/               logos e ilustrações usadas no site
-├── backend/               o servidor e o banco (a criar)
+├── backend/               o servidor e o banco (MySQL)
+│   ├── package.json       as bibliotecas do servidor (express, mysql2, dotenv)
 │   └── banco/
-│       ├── criar-tabelas.sql   cria o banco e as 7 tabelas (Breno)
-│       ├── dados-exemplo.sql   dados para testar (Joe)
-│       └── consultas.sql       as buscas que as telas usam (Joe)
+│       ├── criar-tabelas.sql   cria o banco e as 7 tabelas
+│       ├── dados-exemplo.sql   dados para testar
+│       └── consultas.sql       as buscas que as telas usam
 ├── docs/
 │   ├── plano.md           quem faz o quê agora e por onde começar
 │   ├── planejamento.md    como o sistema vai funcionar (prévia planejada)
@@ -84,8 +85,8 @@ Cada pessoa trabalha nos **seus** arquivos. Assim duas pessoas nunca editam a me
 | Animações | Samuel | `frontend/css/cinema.css`, `varredura.css`, `login-entrada.css` e `frontend/js/transicao.js`, `cinema.js`, `varredura.js` |
 | Tela de login | Aline e Helena | `frontend/login.html`, `frontend/css/login.css`, `frontend/js/login.js` |
 | Painel | Samuel | `frontend/dashboard.html`, `frontend/css/dashboard.css`, `frontend/js/dashboard.js` (a criar) |
-| Banco: tabelas | Breno | `backend/banco/criar-tabelas.sql` (a criar) |
-| Banco: dados de exemplo e buscas | Joe | `backend/banco/dados-exemplo.sql` e `backend/banco/consultas.sql` (a criar) |
+| Banco: tabelas | Breno | `backend/banco/criar-tabelas.sql` |
+| Banco: dados de exemplo e buscas | Joe | `backend/banco/dados-exemplo.sql` e `backend/banco/consultas.sql` |
 
 - No fim do `<head>` do `login.html` há duas linhas da animação de entrada: o `<style>` com `@view-transition` e o link do `css/login-entrada.css`. O resto da tela é livre; essas duas ficam. Se o Git der conflito nesse trecho, fiquem com as duas versões.
 - Cada página nova tem **um HTML e um CSS com o mesmo nome**, como `login.html` e `css/login.css`.

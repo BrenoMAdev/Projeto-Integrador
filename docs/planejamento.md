@@ -2,13 +2,13 @@
 
 Prévia planejada do sistema: o que a pessoa faz, por onde os dados passam, quais tecnologias usamos e o que fica guardado no banco.
 
-> **Situação em 23/11/2026:** a página inicial, as páginas do menu e as animações estão prontas. A tela de login está sendo terminada, e o Painel e o banco começam agora; o que cada um está fazendo está em [plano.md](plano.md). Todo o resto deste documento é plano e só muda com o grupo de acordo.
+> **Situação em 14/12/2026:** a página inicial, as páginas do menu e as animações estão prontas. A tela de login já é responsiva e falta ligar as formas de entrar no Firebase. O banco está pronto em `backend/banco/` (MySQL). O Painel está sendo montado; o que cada um está fazendo está em [plano.md](plano.md). Todo o resto deste documento é plano e só muda com o grupo de acordo.
 
 **Em resumo**
 
 - **Linguagem:** JavaScript, no site e no servidor.
 - **Servidor:** Node.js com Express.
-- **Banco de dados:** relacional, com as 7 tabelas da modelagem do grupo (parte 6). Os scripts `.sql` rodam no programa de banco que o professor usa nas aulas.
+- **Banco de dados:** MySQL, com as 7 tabelas da modelagem do grupo (parte 6). Os scripts `.sql` rodam no XAMPP, o programa de banco que o professor usa nas aulas.
 - **Login:** Firebase, com GitHub, Google ou e-mail.
 - **Primeira versão:** analisa só projetos em Node.js com Express.
 
@@ -147,9 +147,10 @@ O projeto inteiro usa **JavaScript**, no site e no servidor. Assim o grupo traba
 
 | Parte | Tecnologia | Para que serve | Situação |
 | --- | --- | --- | --- |
-| Site | HTML, CSS e JavaScript puro | As páginas que a pessoa vê | Página inicial e páginas do menu prontas; login sendo terminado; Painel começando |
+| Site | HTML, CSS e JavaScript puro | As páginas que a pessoa vê | Página inicial, páginas do menu e tela de login prontas; Painel começando |
 | Login | Firebase Authentication | Entrar com GitHub, Google ou e-mail | Tela pronta; falta ligar as três formas de entrar no Firebase |
-| Banco de dados | Banco relacional (SQL) | Guardar desenvolvedores, repositórios, escaneamentos, achados, logs e relatórios | Começando: scripts em `backend/banco/` |
+| Banco de dados | MySQL (no XAMPP, nas aulas) | Guardar desenvolvedores, repositórios, escaneamentos, achados, logs e relatórios | Pronto: scripts em `backend/banco/` |
+| Ligação com o banco | mysql2 | O servidor manda SQL direto para o MySQL | Já está no `backend/package.json` |
 | Servidor | Node.js com Express | A API que o site chama | Próximo momento |
 | Fila | BullMQ com Redis | Rodar os escaneamentos em ordem | Planejado; plano B: uma tabela no próprio banco |
 | Leitura do código | @babel/parser | Transformar o código em árvore (AST) para achar as rotas | Planejado |
@@ -159,7 +160,7 @@ O projeto inteiro usa **JavaScript**, no site e no servidor. Assim o grupo traba
 
 **Por que um banco relacional:** os dados se ligam uns aos outros. Um desenvolvedor conecta repositórios, um repositório recebe escaneamentos e um escaneamento tem achados, log e relatório. Um banco relacional é feito para isso.
 
-**Qual banco:** no primeiro momento, as tabelas são criadas com scripts `.sql` no programa de banco que o professor usa nas aulas. Antes de ligar o servidor, o grupo decide com o professor qual banco fica e se o servidor usa uma ferramenta como o Prisma para falar com ele (parte 13).
+**Qual banco:** MySQL, decidido em 14/12/2026. É o banco das aulas (o XAMPP), e o modelo lógico já usa tipos dele, como `DATETIME`. O servidor fala com ele pelo `mysql2`, com SQL escrito à mão, como nas aulas (sem Prisma).
 
 ## 5. Os três motores
 
@@ -338,7 +339,7 @@ Projeto-Integrador/
 │   ├── dashboard.html          Painel (primeiro momento)
 │   └── ...                     as outras telas da parte 7
 ├── backend/                    o servidor e o banco
-│   ├── banco/                  primeiro momento
+│   ├── banco/                  pronto (MySQL)
 │   │   ├── criar-tabelas.sql   cria o banco e as 7 tabelas
 │   │   ├── dados-exemplo.sql   dados para testar
 │   │   └── consultas.sql       as buscas que as telas usam
@@ -347,6 +348,7 @@ Projeto-Integrador/
 │   │   ├── rotas/              os endereços da API
 │   │   ├── fila/               a fila e o trabalhador
 │   │   └── motores/            segredos, mapa de rotas e dependências
+│   ├── package.json            as bibliotecas do servidor (express, mysql2, dotenv)
 │   ├── .env                    senhas do banco (nunca vai para o GitHub)
 │   └── .env.example            os mesmos nomes, sem os valores
 └── docs/                       documentação e desenhos
@@ -384,7 +386,7 @@ O trabalho é dividido aos poucos: cada momento tem uma parte para cada pessoa, 
 - [x] Modelagem do banco (entregue na aula)
 - [ ] Tela de login funcionando de verdade
 - [ ] Painel com dados de exemplo
-- [ ] Banco com as 7 tabelas, os dados de exemplo e as buscas
+- [x] Banco com as 7 tabelas, os dados de exemplo e as buscas (MySQL, feito pela Aline)
 - [ ] Servidor ligado ao banco e ao login
 - [ ] Tela de Repositórios com os dados do GitHub
 - [ ] Escaneamento com os três motores
@@ -394,7 +396,6 @@ O trabalho é dividido aos poucos: cada momento tem uma parte para cada pessoa, 
 
 ## 13. Ainda em aberto
 
-- **Qual banco.** O primeiro momento usa scripts `.sql` no programa que o professor usa nas aulas. O modelo lógico tem tipos como `DATETIME`, que existem no MySQL. Antes de ligar o servidor, decidir com o professor qual banco fica e se o servidor usa Prisma.
 - **A linha do achado.** O modelo conceitual tem a linha do arquivo onde está o problema, mas o modelo lógico não tem essa coluna. Vale colocar, porque a tela mostra `arquivo:linha`.
 - **Faixas do health.** As faixas da parte 5 (90%, 70% e 50%) são uma sugestão.
 - **Ligar o login à API.** Hoje o login guarda só o nome e o e-mail no navegador. Para escanear, o site precisa mandar à API o token de login do Firebase e, no login com GitHub, o token do GitHub, que só aparece nesse momento.

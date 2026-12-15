@@ -30,7 +30,7 @@ Breno e Joe podem fazer essa fase juntos.
 
 ### Aline e Helena: terminar a tela de login
 
-- [ ] Deixar a tela centralizada e cabendo inteira no notebook e no celular, com as cores e fontes do site. Se já estiver feito, pule para o próximo.
+- [x] Deixar a tela centralizada e cabendo inteira no notebook e no celular, com as cores e fontes do site. (Feito pela Aline.)
 - [ ] No Firebase, ligar as três formas de entrar: Google, GitHub e e-mail com senha. Hoje elas só simulam.
 - [ ] Para entrar com GitHub, criar o cadastro do SpyCode no próprio GitHub (chamado OAuth App) e colar as chaves no Firebase. O Samuel faz essa parte com vocês.
 - [ ] No Firebase, autorizar o endereço do Live Server (`127.0.0.1`).
@@ -60,6 +60,8 @@ Breno e Joe podem fazer essa fase juntos.
 - [ ] Montar a tela do Painel com dados de exemplo, seguindo o protótipo (canvas **SpyCode: telas da área logada**, página **Painel e Repositórios**).
 
 **Arquivos:** `frontend/dashboard.html`, `frontend/css/dashboard.css` e `frontend/js/dashboard.js`. O `login.js` já manda a pessoa para `dashboard.html` depois de entrar.
+
+> **Banco pronto:** a Aline já entregou os três arquivos do banco em `backend/banco/` (MySQL), testados no XAMPP. Combinem no grupo o que Breno e Joe fazem agora.
 
 ### Breno: o banco de dados
 
