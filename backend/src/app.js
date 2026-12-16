@@ -21,6 +21,8 @@ function segundos(valor) {let result = valor * 1000; return result};
 function minutos(valor) {let result = valor * 60 * 1000; return result};
 const rateTempo = minutos(15) + segundos(0);
 
+app.use('/api', (req, res) => {res.status(404).json({ error: "Rota não encontrada" })})
+
 app.use((error, req, res, next) => {
     console.error(error);
 
