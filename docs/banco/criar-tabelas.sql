@@ -37,7 +37,6 @@ CREATE TABLE desenvolvedor (
     id_desenvolvedor INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(120) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
-    login VARCHAR(80) NOT NULL UNIQUE,
     senha_hash VARCHAR(255) NOT NULL,
     token_github VARCHAR(255) NULL,
     data_cadastro DATE NOT NULL DEFAULT (CURRENT_DATE)
