@@ -115,8 +115,8 @@ async function login(req, res, next) {
         if (!senhaMatch) {{return res.status(404).json({ error: "Usuário ou senha incorretos" })}};
 
         const login = {
-            token: generateUserToken(result.id),
-            id: result.id
+            token: generateUserToken(result.id_desenvolvedor),
+            id: result.id_desenvolvedor
         };
 
         return res.status(200).json(login);

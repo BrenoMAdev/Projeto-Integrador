@@ -12,7 +12,7 @@ async function getUserByEmail(email) {
  * @returns {object}
  * @param {number} id    */
 async function getUserById(id) {
-    const [rows] = await db.query('SELECT * FROM desenvolvedor WHERE id = ?', [id]);
+    const [rows] = await db.query('SELECT * FROM desenvolvedor WHERE id_desenvolvedor = ?', [id_desenvolvedor]);
     return rows[0];
 };
 
