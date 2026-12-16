@@ -1,7 +1,7 @@
 require('dotenv').config();
 /** Importar biblioteca bcrypt para gerar e comparar hash de senhas */
 const bcrypt = require('bcryptjs');
-
+const model = require('../models/authModel')
 /** Importar biblioteca JWT para manipular token */
 const jwt = require("jsonwebtoken");
 
@@ -79,10 +79,9 @@ async function cadastrar(req, res, next) {
     }
 }
 
-/** Log in user  
+/** Logar usuário
  * @returns 
- * @param {object} req User to log in (Needs to go trough body) 
- * @param {object} res Server response */
+ * @param {object} req */
 async function login(req, res, next) {
     try {
         const user = req.body;
